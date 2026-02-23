@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SHOP CÀY THUÊ</title>
+  <style>
+    body {background:#0f0f0f;color:#ffd700;font-family:sans-serif;text-align:center}
+    .box {background:#1a1a1a;padding:20px;margin:20px auto;width:320px;border-radius:12px}
+    input,select,textarea{width:90%;margin:5px;padding:8px;border-radius:6px;border:none}
+    button{background:#ffd700;border:none;padding:10px 20px;margin-top:10px;cursor:pointer}
+  </style>
+</head>
+<body>
+
+<h1>⚡ SHOP CÀY THUÊ ⚡</h1>
+
+<div class="box">
+  <h3>Dịch vụ</h3>
+  <p>🎮 Cày thuê game</p>
+  <p>📱 Buff follow</p>
+</div>
+
+<div class="box">
+  <h3>Đặt đơn</h3>
+  <input id="name" placeholder="Tên">
+  <input id="uid" placeholder="UID / Link">
+
+  <select id="service">
+    <option>Cày thuê game</option>
+    <option>Buff follow</option>
+  </select>
+
+  <textarea id="note" placeholder="Ghi chú"></textarea>
+  <button onclick="order()">Đặt đơn</button>
+</div>
+
+<script>
+function order() {
+  fetch("/order", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({
+      name:name.value,
+      uid:uid.value,
+      service:service.value,
+      note:note.value
+    })
+  })
+  .then(r=>r.json())
+  .then(()=>alert("Đặt đơn thành công!"));
+}
+</script>
+
+</body>
+</html>

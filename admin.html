@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ADMIN</title>
+  <style>
+    body{background:#111;color:white;font-family:sans-serif;text-align:center}
+    table{margin:auto;border-collapse:collapse;width:90%}
+    td,th{border:1px solid #555;padding:8px}
+    button{padding:5px 10px;margin:2px}
+  </style>
+</head>
+<body>
+
+<h2>🔒 ADMIN PANEL</h2>
+
+<input id="pass" placeholder="Nhập mật khẩu">
+<button onclick="load()">Vào</button>
+
+<table id="table"></table>
+
+<script>
+function load(){
+  fetch("/admin",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({password:pass.value})
+  })
+  .then(r=>r.json())
+  .then(data=>{
+    if(!data.ok) return alert("Sai mật khẩu");
+
+    let html = "<tr><th>Tên</th><th>Dịch vụ</th><th>UID</th><th>Trạng thái</th><th>Đổi</th></tr>";
+
+    data.orders.forEach(o=>{
+      html+=`
+      <tr>
+        <td>${o.name}</td>
+        <td>${o.service}</td>
+        <td>${o.uid}</td>
+        <td>${o.status}</td>
+        <td>
+          <button onclick="update(${o.id},'✅ Xong')">Xong</button>
+          <button onclick="update(${o.id},'⏳ Đang làm')">Đang làm</button>
+        </td>
+      </tr>`;
+    });
+
+    table.innerHTML = html;
+  });
+}
+
+function update(id,status){
+  fetch("/update",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({id,status})
+  }).then(()=>load());
+}
+</script>
+
+</body>
+</html>
